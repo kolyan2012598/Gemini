@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    // Используем современный плагин версии 2.0+
+    id 'org.jetbrains.intellij.platform' version '2.0.1'
+}
+
+group = 'node.vortex'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    intellijPlatform {
+        defaultRepositories()
+    }
+}
+
+dependencies {
+    intellijPlatform {
+        intellijIdeaCommunity("2023.3") // Твоя версия IDEA
+        instrumentationTools()
+    }
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+}
+
+intellijPlatform {
+    pluginConfiguration {
+        id = 'node.vortex.gemini'
+        name = 'Vortex Gemini'
+        vendor { name = 'VortexNode' }
+    }
+}
